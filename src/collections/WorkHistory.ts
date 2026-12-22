@@ -1,0 +1,20 @@
+import type { CollectionConfig } from 'payload'
+
+import { publishedOnly } from '../access'
+import { dateRange, richText } from '../fields'
+
+export const WorkHistory: CollectionConfig = {
+  slug: 'work-history',
+  labels: { singular: 'Work History', plural: 'Work History' },
+  admin: { useAsTitle: 'position', defaultColumns: ['position', 'company', 'startDate', 'endDate', '_status'] },
+  defaultSort: '-startDate',
+  access: { read: publishedOnly },
+  versions: { drafts: true },
+  fields: [
+    { name: 'company', type: 'text', required: true },
+    { name: 'position', type: 'text', required: true },
+    { name: 'location', type: 'text' },
+    ...dateRange,
+    ...richText('description'),
+  ],
+}

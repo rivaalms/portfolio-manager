@@ -41,8 +41,18 @@ Setelah ngubah file di `src/collections` atau `src/globals`:
 
 ## Deploy
 
-1. Isi `.env` di server. `SERVER_URL` harus alamat asli backoffice, dan `S3_*` bisa diarahin ke RustFS atau layanan S3 lain.
-2. `pnpm install && pnpm payload migrate && pnpm build && pnpm start`
+Tiap push ke `main`, GitHub Actions bikin image Docker (linux/amd64) dan nyimpen di `ghcr.io/rivaalms/portfolio-manager`:
+
+- `latest`: isi `main` terbaru
+- `sha-xxxxxxx`: per commit
+- `1.2.3`: kalau push tag Git `v1.2.3`
+
+Cara jalaninnya di server:
+
+1. Siapin `.env` dari `.env.example`. `SERVER_URL` harus alamat asli backoffice, sedangkan `DATABASE_URL` dan `S3_ENDPOINT` harus bisa diakses dari dalam container (jadi bukan `127.0.0.1`).
+2. `docker run -d --restart unless-stopped -p 3000:3000 --env-file .env ghcr.io/rivaalms/portfolio-manager:latest`
 3. **Langsung buka `/admin` dan bikin akun.** Siapa pun yang duluan bisa bikin akun pertama.
+
+Migrasi database jalan otomatis waktu app nyala. Tanpa Docker: `pnpm install && pnpm build && pnpm start`.
 
 Gambar bisa dibuka publik begitu di-upload, termasuk gambar milik project draft.

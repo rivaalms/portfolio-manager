@@ -13,6 +13,7 @@ import { Skills } from './collections/Skills'
 import { Users } from './collections/Users'
 import { WorkHistory } from './collections/WorkHistory'
 import { Profile } from './globals/Profile'
+import { migrations } from './migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -37,6 +38,8 @@ export default buildConfig({
   db: postgresAdapter({
     pool: { connectionString: env('DATABASE_URL') },
     migrationDir: path.resolve(dirname, 'migrations'),
+    // Di produksi, migrasi yang belum jalan dijalanin otomatis waktu app nyala.
+    prodMigrations: migrations,
   }),
   sharp,
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

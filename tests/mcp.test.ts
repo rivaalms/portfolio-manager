@@ -111,3 +111,23 @@ it('setText: ngisi bio, dan nolak permintaan yang nggak lengkap atau nggak diizi
   expect(await call(readOnly, 'setText', { target: 'profile', markdown: 'Bocor' })).toContain('Error')
   expect((await payload.findGlobal({ slug: 'profile' })).bio_html).not.toContain('Bocor')
 })
+
+it('teks situs di profile: bisa diisi lewat MCP dan kebaca publik', async () => {
+  const site = {
+    pitch: 'Kalimat pembuka.',
+    statement: 'Kutipan.',
+    photoCaption: 'Keterangan foto.',
+    workIntro: 'Pengantar.',
+    services: [{ name: 'Web', detail: 'Bikin web.' }],
+    interview: [{ question: 'Apa?', answer: 'Itu.' }],
+  }
+  const read = async () => (await api('globals/profile')).json()
+  await call(full, 'updateProfile', { name: 'Budi', headline: 'Developer', ...site })
+  expect(await read()).toMatchObject(site)
+  // Ngubah satu field nggak ngosongin yang lain.
+  await call(full, 'updateProfile', { pitch: 'Baru.' })
+  expect(await read()).toMatchObject({ ...site, pitch: 'Baru.' })
+  // Item yang setengah kosong ditolak.
+  await call(full, 'updateProfile', { services: [{ name: 'Tanpa detail' }] })
+  expect((await read()).services).toMatchObject(site.services)
+})

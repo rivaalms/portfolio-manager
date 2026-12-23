@@ -840,6 +840,36 @@ export interface Profile {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Kalimat pembuka di homepage, juga deskripsi di hasil pencarian.
+   */
+  pitch?: string | null;
+  /**
+   * Kutipan besar di bagian About.
+   */
+  statement?: string | null;
+  /**
+   * Keterangan di bawah foto.
+   */
+  photoCaption?: string | null;
+  /**
+   * Pengantar halaman All work.
+   */
+  workIntro?: string | null;
+  services?:
+    | {
+        name: string;
+        detail: string;
+        id?: string | null;
+      }[]
+    | null;
+  interview?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -866,6 +896,24 @@ export interface ProfileSelect<T extends boolean = true> {
     | {
         label?: T;
         url?: T;
+        id?: T;
+      };
+  pitch?: T;
+  statement?: T;
+  photoCaption?: T;
+  workIntro?: T;
+  services?:
+    | T
+    | {
+        name?: T;
+        detail?: T;
+        id?: T;
+      };
+  interview?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
         id?: T;
       };
   updatedAt?: T;

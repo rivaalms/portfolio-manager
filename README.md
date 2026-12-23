@@ -33,6 +33,7 @@ Tanpa login, cuma bisa baca, dan cuma item published.
 - Project punya `workHistory` dan `skills`, work history punya `skills`. Isinya objek lengkap, tapi kalau item yang dihubungkan masih draft, yang muncul cuma ID-nya (angka). Saring dulu sebelum ditampilkan.
 - Media nerima semua jenis file, kecuali yang bisa dijalanin (HTML, JS, EXE, dan sejenisnya).
 - CV di profile bisa dari `cvFile` (PDF di Media) atau `cvUrl` (link). Kalau dua-duanya ada, pakai `cvFile.url`.
+- Teks khusus situs ada di profile: `pitch`, `statement`, `photoCaption`, `workIntro`, `services`, dan `interview`. Semuanya boleh kosong.
 - `images` di project dan `photo` di profile cuma nerima gambar. `media` di work history dan education nerima file apa pun, jadi cek `mimeType` sebelum ditampilkan.
 - Di project, `year` wajib diisi waktu publish. `shortName`, `result`, `client`, dan `role` boleh kosong.
 - `email` dan `phone` cuma ada kalau "Tampilkan ke publik" dinyalain di Profile.

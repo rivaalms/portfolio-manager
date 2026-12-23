@@ -4,6 +4,7 @@ import * as migration_20261223_042805_info_project_profile from './20261223_0428
 import * as migration_20261223_044919_mcp from './20261223_044919_mcp';
 import * as migration_20261223_071015_media_links from './20261223_071015_media_links';
 import * as migration_20261223_071532_profile_cv_file from './20261223_071532_profile_cv_file';
+import * as migration_20261223_101041_profile_site_text from './20261223_101041_profile_site_text';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261223_071532_profile_cv_file.up,
     down: migration_20261223_071532_profile_cv_file.down,
-    name: '20261223_071532_profile_cv_file'
+    name: '20261223_071532_profile_cv_file',
+  },
+  {
+    up: migration_20261223_101041_profile_site_text.up,
+    down: migration_20261223_101041_profile_site_text.down,
+    name: '20261223_101041_profile_site_text'
   },
 ];

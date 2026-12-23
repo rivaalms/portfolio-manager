@@ -43,5 +43,25 @@ export const Profile: GlobalConfig = {
       type: 'array',
       fields: [{ name: 'label', type: 'text', required: true }, url('url', true)],
     },
+    {
+      type: 'collapsible',
+      label: 'Teks situs',
+      fields: [
+        { name: 'pitch', type: 'text', admin: { description: 'Kalimat pembuka di homepage, juga deskripsi di hasil pencarian.' } },
+        { name: 'statement', type: 'text', admin: { description: 'Kutipan besar di bagian About.' } },
+        { name: 'photoCaption', type: 'text', admin: { description: 'Keterangan di bawah foto.' } },
+        { name: 'workIntro', type: 'textarea', admin: { description: 'Pengantar halaman All work.' } },
+        {
+          name: 'services',
+          type: 'array',
+          fields: [{ name: 'name', type: 'text', required: true }, { name: 'detail', type: 'text', required: true }],
+        },
+        {
+          name: 'interview',
+          type: 'array',
+          fields: [{ name: 'question', type: 'text', required: true }, { name: 'answer', type: 'textarea', required: true }],
+        },
+      ],
+    },
   ],
 }

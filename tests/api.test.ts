@@ -47,7 +47,7 @@ afterAll(async () => {
   await payload?.destroy()
 })
 
-describe('gambar', () => {
+describe('media', () => {
   it('masuk ke RustFS dan bisa dibuka lewat app tanpa login', async () => {
     const data = await sharp({ create: { width: 800, height: 400, channels: 3, background: 'teal' } }).png().toBuffer()
     const media = await payload.create({
@@ -65,15 +65,35 @@ describe('gambar', () => {
     expect((await json('media')).docs[0].url).toMatch(/^http:\/\/localhost:3000\/api\/media\/file\//)
   })
 
-  it('nolak file selain gambar', async () => {
-    const data = Buffer.from('halo')
-    await expect(
-      payload.create({
-        collection: 'media',
-        data: { alt: 'Teks' },
-        file: { data, mimetype: 'text/plain', name: 'halo.txt', size: data.length },
-      }),
-    ).rejects.toThrow()
+  const upload = (name: string, mimetype: string, data: Buffer) =>
+    payload.create({ collection: 'media', data: { alt: name }, file: { data, mimetype, name, size: data.length } })
+
+  it('nerima file selain gambar, tapi tetap nolak file berbahaya', async () => {
+    const pdf = await upload('ijazah.pdf', 'application/pdf', Buffer.from('%PDF-1.4\n%%EOF'))
+    const response = await api(`media/file/${pdf.filename}`)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toBe('application/pdf')
+    // Halaman HTML bakal jalan di alamat yang sama dengan admin.
+    await expect(upload('jahat.html', 'text/html', Buffer.from('<script>alert(1)</script>'))).rejects.toThrow()
+  })
+
+  it('foto profile dan gambar project cuma nerima gambar, work history dan education nerima semua file', async () => {
+    const pdf = await upload('cv.pdf', 'application/pdf', Buffer.from('%PDF-1.4\n%%EOF'))
+    const png = await upload('foto.png', 'image/png', await sharp({ create: { width: 9, height: 9, channels: 3, background: 'teal' } }).png().toBuffer())
+
+    const photo = (id: number) => payload.updateGlobal({ slug: 'profile', data: { name: 'Budi', headline: 'Developer', photo: id } })
+    await expect(photo(pdf.id)).rejects.toThrow()
+    await photo(png.id)
+    const withImages = (images: number[]) => payload.create({ collection: 'projects', data: { ...project('Bergambar'), images, ...published } })
+    await expect(withImages([png.id, pdf.id])).rejects.toThrow()
+    await payload.delete({ collection: 'projects', id: (await withImages([png.id])).id })
+
+    const fields = { ...job('Berlampiran', '2009-01-01'), institution: 'Kampus', degree: 'S1', media: [png.id, pdf.id], ...published }
+    for (const collection of ['work-history', 'education'] as const) {
+      const { id } = await payload.create({ collection, data: fields })
+      expect((await json(`${collection}/${id}`)).media?.map((m: any) => m.alt), collection).toEqual(['foto.png', 'cv.pdf'])
+      await payload.delete({ collection, id })
+    }
   })
 })
 

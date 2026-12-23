@@ -1,7 +1,7 @@
 import { slugField, type CollectionConfig } from 'payload'
 
 import { mcpDraftByDefault, publishedOnly } from '../access'
-import { richText, url } from '../fields'
+import { imageOnly, richText, url } from '../fields'
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
@@ -19,7 +19,7 @@ export const Projects: CollectionConfig = {
     { name: 'summary', type: 'textarea', required: true },
     { name: 'result', type: 'text', admin: { description: 'Satu kalimat hasil atau dampaknya.' } },
     ...richText('description'),
-    { name: 'images', type: 'upload', relationTo: 'media', hasMany: true },
+    { name: 'images', type: 'upload', relationTo: 'media', hasMany: true, filterOptions: imageOnly },
     {
       name: 'workHistory',
       type: 'relationship',

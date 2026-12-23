@@ -1,6 +1,6 @@
 import type { Field, FieldAccess, GlobalConfig } from 'payload'
 
-import { richText, url } from '../fields'
+import { imageOnly, richText, url } from '../fields'
 
 /** Kontak cuma ikut di API publik kalau opsinya dinyalain. */
 const visibleIf =
@@ -21,7 +21,7 @@ export const Profile: GlobalConfig = {
   fields: [
     { name: 'name', type: 'text', required: true },
     { name: 'headline', type: 'text', required: true },
-    { name: 'photo', type: 'upload', relationTo: 'media' },
+    { name: 'photo', type: 'upload', relationTo: 'media', filterOptions: imageOnly },
     { name: 'location', type: 'text' },
     { name: 'availability', type: 'text', admin: { description: 'Contoh: Available for work.' } },
     url('cvUrl'),

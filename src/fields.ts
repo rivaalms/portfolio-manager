@@ -1,5 +1,8 @@
 import { lexicalHTMLField } from '@payloadcms/richtext-lexical'
-import type { Field } from 'payload'
+import type { Field, Where } from 'payload'
+
+/** `filterOptions` buat field upload yang cuma boleh gambar. Dicek juga di server waktu nyimpen. */
+export const imageOnly: Where = { mimeType: { contains: 'image/' } }
 
 /** Editor teks, plus versi HTML-nya di API sebagai `<name>_html`. */
 export const richText = (name: string): Field[] => [

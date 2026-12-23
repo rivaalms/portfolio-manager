@@ -31,13 +31,15 @@ Tanpa login, cuma bisa baca, dan cuma item published.
 - Item ada di `docs`. Default-nya 10 per halaman; pakai `?limit=0` buat ngambil semua.
 - Teks panjang tersedia sebagai HTML: `description_html` dan `bio_html`.
 - Project punya `workHistory` dan `skills`, work history punya `skills`. Isinya objek lengkap, tapi kalau item yang dihubungkan masih draft, yang muncul cuma ID-nya (angka). Saring dulu sebelum ditampilkan.
+- Media nerima semua jenis file, kecuali yang bisa dijalanin (HTML, JS, EXE, dan sejenisnya).
+- `images` di project dan `photo` di profile cuma nerima gambar. `media` di work history dan education nerima file apa pun, jadi cek `mimeType` sebelum ditampilkan.
 - Di project, `year` wajib diisi waktu publish. `shortName`, `result`, `client`, dan `role` boleh kosong.
 - `email` dan `phone` cuma ada kalau "Tampilkan ke publik" dinyalain di Profile.
 - Tipe TypeScript buat web portfolio ada di `src/payload-types.ts`.
 
 ## Isi data lewat AI agent (MCP)
 
-Alamatnya `/api/mcp`. Agent bisa cari, tambah, dan ubah projects, work history, education, dan skills, ubah profile, dan baca media. Hapus data dan upload gambar tetap lewat admin.
+Alamatnya `/api/mcp`. Agent bisa cari, tambah, dan ubah projects, work history, education, dan skills, ubah profile, dan baca media. Hapus data dan upload file tetap lewat admin.
 
 1. Di admin, buka **API Keys** (grup MCP), bikin kunci baru, nyalain **Enable API Key**, lalu centang izin yang dibutuhin.
 2. Salin kuncinya dan sambungin agent-nya. Contoh buat Claude Code:
@@ -74,4 +76,4 @@ Cara jalaninnya di server:
 
 Migrasi database jalan otomatis waktu app nyala. Tanpa Docker: `pnpm install && pnpm build && pnpm start`.
 
-Gambar bisa dibuka publik begitu di-upload, termasuk gambar milik project draft.
+File di Media bisa dibuka publik begitu di-upload, termasuk yang dipakai item draft atau belum dipakai sama sekali. Jangan upload dokumen rahasia.

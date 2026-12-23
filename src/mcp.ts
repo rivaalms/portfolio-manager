@@ -43,7 +43,7 @@ export const mcp = mcpPlugin({
     'work-history': { enabled: write, description: 'Jobs, newest first.' },
     education: { enabled: write, description: 'Education, newest first.' },
     skills: { enabled: write, description: 'Skills. Projects and jobs link to them by id.' },
-    media: { enabled: { find: true }, description: 'Uploaded pictures. Upload happens in the admin panel.' },
+    media: { enabled: { find: true }, description: 'Uploaded files of any type, see mimeType. Upload happens in the admin panel.' },
   },
   globals: { profile: { enabled: { find: true, update: true }, description: 'The portfolio owner. Changes are public right away.' } },
   // Izin kuncinya disimpan supaya setText bisa ngecek izin update juga.
@@ -59,7 +59,7 @@ export const mcp = mcpPlugin({
         'Content of a public portfolio site. Never invent facts about the owner: ask when something is unknown.',
         'Changes are saved as drafts. Publish only when the user asks: update with _status "published".',
         'Set description and bio with setText (Markdown), never through the create and update tools.',
-        'Relations and images take ids: find skills, work history and media first.',
+        'Relations and files take ids: find skills, work history and media first. Project images and the profile photo must be pictures.',
         'Read drafts with draft: true. Dates look like 2024-01-31T12:00:00.000Z.',
       ].join('\n'),
     },

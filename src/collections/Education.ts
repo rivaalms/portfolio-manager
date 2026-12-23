@@ -16,5 +16,6 @@ export const Education: CollectionConfig = {
     { name: 'degree', type: 'text', required: true },
     ...dateRange,
     ...richText('description'),
+    { name: 'media', type: 'upload', relationTo: 'media', hasMany: true },
   ],
 }

@@ -808,6 +808,10 @@ export interface Profile {
    * Contoh: Available for work.
    */
   availability?: string | null;
+  /**
+   * PDF. Kalau diisi, ini yang dipakai, bukan CV URL.
+   */
+  cvFile?: (number | null) | Media;
   cvUrl?: string | null;
   bio?: {
     root: {
@@ -849,6 +853,7 @@ export interface ProfileSelect<T extends boolean = true> {
   photo?: T;
   location?: T;
   availability?: T;
+  cvFile?: T;
   cvUrl?: T;
   bio?: T;
   bio_html?: T;

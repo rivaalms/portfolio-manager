@@ -13,6 +13,7 @@ import { Skills } from './collections/Skills'
 import { Users } from './collections/Users'
 import { WorkHistory } from './collections/WorkHistory'
 import { Profile } from './globals/Profile'
+import { mcp } from './mcp'
 import { migrations } from './migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -44,6 +45,7 @@ export default buildConfig({
   sharp,
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   plugins: [
+    mcp,
     s3Storage({
       collections: { media: true },
       bucket: env('S3_BUCKET'),

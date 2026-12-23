@@ -35,6 +35,22 @@ Tanpa login, cuma bisa baca, dan cuma item published.
 - `email` dan `phone` cuma ada kalau "Tampilkan ke publik" dinyalain di Profile.
 - Tipe TypeScript buat web portfolio ada di `src/payload-types.ts`.
 
+## Isi data lewat AI agent (MCP)
+
+Alamatnya `/api/mcp`. Agent bisa cari, tambah, dan ubah projects, work history, education, dan skills, ubah profile, dan baca media. Hapus data dan upload gambar tetap lewat admin.
+
+1. Di admin, buka **API Keys** (grup MCP), bikin kunci baru, nyalain **Enable API Key**, lalu centang izin yang dibutuhin.
+2. Salin kuncinya dan sambungin agent-nya. Contoh buat Claude Code:
+
+   ```bash
+   claude mcp add --transport http portfolio http://localhost:3000/api/mcp --header "Authorization: Bearer KUNCI"
+   ```
+
+- Perubahan disimpan sebagai draft, kecuali agent-nya ngirim `_status: "published"`. Agent diarahin buat publish cuma kalau disuruh.
+- Profile nggak punya draft, jadi perubahannya langsung publik.
+- Deskripsi dan bio diisi lewat tool `setText` pakai Markdown.
+- Kunci ini sama kuatnya dengan izin yang dicentang. Jangan masuk ke Git, dan hapus di admin kalau bocor.
+
 ## Ubah struktur data
 
 Setelah ngubah file di `src/collections` atau `src/globals`:

@@ -12,6 +12,8 @@ export default defineConfig({
   },
   test: {
     include: ['tests/**/*.test.ts'],
+    // Semua file tes pakai database yang sama.
+    fileParallelism: false,
     hookTimeout: 60_000,
     testTimeout: 20_000,
     env: {

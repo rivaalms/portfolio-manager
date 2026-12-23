@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { publishedOnly } from '../access'
+import { mcpDraftByDefault, publishedOnly } from '../access'
 
 export const Skills: CollectionConfig = {
   slug: 'skills',
@@ -8,6 +8,7 @@ export const Skills: CollectionConfig = {
   orderable: true,
   defaultSort: '_order',
   access: { read: publishedOnly },
+  hooks: { beforeOperation: [mcpDraftByDefault] },
   versions: { drafts: true },
   fields: [
     { name: 'name', type: 'text', required: true },

@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { publishedOnly } from '../access'
+import { mcpDraftByDefault, publishedOnly } from '../access'
 import { dateRange, richText } from '../fields'
 
 export const WorkHistory: CollectionConfig = {
@@ -9,6 +9,7 @@ export const WorkHistory: CollectionConfig = {
   admin: { useAsTitle: 'position', defaultColumns: ['position', 'company', 'startDate', 'endDate', '_status'] },
   defaultSort: '-startDate',
   access: { read: publishedOnly },
+  hooks: { beforeOperation: [mcpDraftByDefault] },
   versions: { drafts: true },
   fields: [
     { name: 'company', type: 'text', required: true },

@@ -1,6 +1,6 @@
 import { slugField, type CollectionConfig } from 'payload'
 
-import { publishedOnly } from '../access'
+import { mcpDraftByDefault, publishedOnly } from '../access'
 import { richText, url } from '../fields'
 
 export const Projects: CollectionConfig = {
@@ -9,6 +9,7 @@ export const Projects: CollectionConfig = {
   orderable: true,
   defaultSort: '_order',
   access: { read: publishedOnly },
+  hooks: { beforeOperation: [mcpDraftByDefault] },
   versions: { drafts: true },
   fields: [
     { name: 'title', type: 'text', required: true },

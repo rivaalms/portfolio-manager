@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { publishedOnly } from '../access'
+import { mcpDraftByDefault, publishedOnly } from '../access'
 import { dateRange, richText } from '../fields'
 
 export const Education: CollectionConfig = {
@@ -9,6 +9,7 @@ export const Education: CollectionConfig = {
   admin: { useAsTitle: 'institution', defaultColumns: ['institution', 'degree', 'startDate', 'endDate', '_status'] },
   defaultSort: '-startDate',
   access: { read: publishedOnly },
+  hooks: { beforeOperation: [mcpDraftByDefault] },
   versions: { drafts: true },
   fields: [
     { name: 'institution', type: 'text', required: true },

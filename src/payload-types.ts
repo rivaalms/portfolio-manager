@@ -159,6 +159,23 @@ export interface WorkHistory {
     [k: string]: unknown;
   } | null;
   description_html?: string | null;
+  skills?: (number | Skill)[] | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "skills".
+ */
+export interface Skill {
+  id: number;
+  _order?: string | null;
+  name: string;
+  /**
+   * Contoh: Frontend, Backend, Tools.
+   */
+  group?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -176,7 +193,16 @@ export interface Project {
    */
   generateSlug?: boolean | null;
   slug: string;
+  /**
+   * Nama pendek, 1-3 kata. Kalau kosong, web portfolio pakai title.
+   */
+  shortName?: string | null;
+  year: number;
   summary: string;
+  /**
+   * Satu kalimat hasil atau dampaknya.
+   */
+  result?: string | null;
   description?: {
     root: {
       type: string;
@@ -194,6 +220,19 @@ export interface Project {
   } | null;
   description_html?: string | null;
   images?: (number | Media)[] | null;
+  /**
+   * Kosongin kalau ini project pribadi.
+   */
+  workHistory?: (number | null) | WorkHistory;
+  /**
+   * Tampil publik. Jangan diisi kalau nama client-nya rahasia.
+   */
+  client?: string | null;
+  /**
+   * Kalau kosong, web portfolio pakai posisi di work history.
+   */
+  role?: string | null;
+  skills?: (number | Skill)[] | null;
   techStack?: string[] | null;
   demoUrl?: string | null;
   repoUrl?: string | null;
@@ -261,22 +300,6 @@ export interface Education {
     [k: string]: unknown;
   } | null;
   description_html?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "skills".
- */
-export interface Skill {
-  id: number;
-  _order?: string | null;
-  name: string;
-  /**
-   * Contoh: Frontend, Backend, Tools.
-   */
-  group?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -409,6 +432,7 @@ export interface WorkHistorySelect<T extends boolean = true> {
   endDate?: T;
   description?: T;
   description_html?: T;
+  skills?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -422,10 +446,17 @@ export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
   generateSlug?: T;
   slug?: T;
+  shortName?: T;
+  year?: T;
   summary?: T;
+  result?: T;
   description?: T;
   description_html?: T;
   images?: T;
+  workHistory?: T;
+  client?: T;
+  role?: T;
+  skills?: T;
   techStack?: T;
   demoUrl?: T;
   repoUrl?: T;
@@ -567,6 +598,11 @@ export interface Profile {
   headline: string;
   photo?: (number | null) | Media;
   location?: string | null;
+  /**
+   * Contoh: Available for work.
+   */
+  availability?: string | null;
+  cvUrl?: string | null;
   bio?: {
     root: {
       type: string;
@@ -606,6 +642,8 @@ export interface ProfileSelect<T extends boolean = true> {
   headline?: T;
   photo?: T;
   location?: T;
+  availability?: T;
+  cvUrl?: T;
   bio?: T;
   bio_html?: T;
   email?: T;

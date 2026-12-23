@@ -24,11 +24,14 @@ Tanpa login, cuma bisa baca, dan cuma item published.
 | `GET /api/work-history` | Pengalaman kerja, terbaru dulu |
 | `GET /api/projects` | Projects, sesuai urutan di admin |
 | `GET /api/projects?where[slug][equals]=toko-online` | Satu project |
+| `GET /api/projects?where[workHistory][equals]=1` | Projects dari satu work history |
 | `GET /api/education` | Pendidikan, terbaru dulu |
 | `GET /api/skills` | Skills, sesuai urutan di admin |
 
 - Item ada di `docs`. Default-nya 10 per halaman; pakai `?limit=0` buat ngambil semua.
 - Teks panjang tersedia sebagai HTML: `description_html` dan `bio_html`.
+- Project punya `workHistory` dan `skills`, work history punya `skills`. Isinya objek lengkap, tapi kalau item yang dihubungkan masih draft, yang muncul cuma ID-nya (angka). Saring dulu sebelum ditampilkan.
+- Di project, `year` wajib diisi waktu publish. `shortName`, `result`, `client`, dan `role` boleh kosong.
 - `email` dan `phone` cuma ada kalau "Tampilkan ke publik" dinyalain di Profile.
 - Tipe TypeScript buat web portfolio ada di `src/payload-types.ts`.
 

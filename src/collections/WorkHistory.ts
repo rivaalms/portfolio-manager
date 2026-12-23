@@ -16,5 +16,6 @@ export const WorkHistory: CollectionConfig = {
     { name: 'location', type: 'text' },
     ...dateRange,
     ...richText('description'),
+    { name: 'skills', type: 'relationship', relationTo: 'skills', hasMany: true },
   ],
 }

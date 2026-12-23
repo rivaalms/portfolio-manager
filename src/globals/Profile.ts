@@ -23,6 +23,8 @@ export const Profile: GlobalConfig = {
     { name: 'headline', type: 'text', required: true },
     { name: 'photo', type: 'upload', relationTo: 'media' },
     { name: 'location', type: 'text' },
+    { name: 'availability', type: 'text', admin: { description: 'Contoh: Available for work.' } },
+    url('cvUrl'),
     ...richText('bio'),
     { name: 'email', type: 'email', access: { read: visibleIf('showEmail') } },
     toggle('showEmail'),

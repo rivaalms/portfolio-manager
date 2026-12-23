@@ -25,7 +25,7 @@ async function api(path: string, method: keyof typeof handlers = 'GET', body?: u
 const json = async (path: string) => (await api(path)).json()
 
 const published = { _status: 'published' } as const
-const project = (title: string) => ({ title, summary: 'Ringkasan' }) as any
+const project = (title: string) => ({ title, summary: 'Ringkasan', year: 2024 }) as any
 const job = (position: string, startDate: string, endDate?: string) =>
   ({ company: 'PT Contoh', position, startDate, endDate }) as any
 const lexical = (text: string) =>
@@ -80,7 +80,7 @@ describe('gambar', () => {
 describe('draft', () => {
   it.each(['work-history', 'projects', 'education', 'skills'] as const)('%s: nggak kebaca publik', async (collection) => {
     const data = {
-      title: 'Rahasia', summary: 'x', slug: 'rahasia', company: 'Rahasia', position: 'x',
+      title: 'Rahasia', summary: 'x', year: 2024, slug: 'rahasia', company: 'Rahasia', position: 'x',
       institution: 'Rahasia', degree: 'x', startDate: '2020-01-01', name: 'Rahasia',
     } as any
     const doc = await payload.create({ collection, data })
@@ -143,6 +143,10 @@ describe('profile', () => {
     }
     await save({ socialLinks: [{ label: 'GitHub', url: 'https://github.com/budi' }] })
     expect((await json('globals/profile')).socialLinks[0].url).toBe('https://github.com/budi')
+    await expect(save({ cvUrl: 'javascript:alert(1)' })).rejects.toThrow()
+    const extra = { availability: 'Available for work', cvUrl: 'https://example.com/cv.pdf' }
+    await save(extra)
+    expect(await json('globals/profile')).toMatchObject(extra)
   })
 })
 
@@ -195,6 +199,51 @@ describe('isi data', () => {
         payload.create({ collection: 'projects', data: { ...project(`Link ${field}`), [field]: 'javascript:alert(1)', ...published } }),
       ).rejects.toThrow()
     }
+  })
+
+  it('project: tahun wajib waktu publish, info client ikut di API', async () => {
+    const { year, ...noYear } = project('Info Client')
+    const { id } = await payload.create({ collection: 'projects', data: noYear, draft: true })
+    await expect(payload.update({ collection: 'projects', id, data: published })).rejects.toThrow()
+    const info = { year, result: 'Penjualan naik', shortName: 'Info', client: 'PT Klien', role: 'Lead' }
+    await payload.update({ collection: 'projects', id, data: { ...info, ...published } })
+    expect(await json(`projects/${id}`)).toMatchObject(info)
+    await payload.delete({ collection: 'projects', id })
+  })
+
+  it('relasi: data published ikut kebawa, isi draft nggak bocor', async () => {
+    const skill = (name: string, status: object = {}) =>
+      payload.create({ collection: 'skills', data: { name, ...status } as any })
+    const vue = await skill('Vue', published)
+    const hiddenSkill = await skill('SkillRahasia')
+    const skills = [vue.id, hiddenSkill.id]
+    const open = await payload.create({ collection: 'work-history', data: { ...job('Publik', '2010-01-01'), skills, ...published } })
+    const hidden = await payload.create({ collection: 'work-history', data: job('KerjaRahasia', '2010-01-01') })
+    const a = await payload.create({ collection: 'projects', data: { ...project('Relasi A'), workHistory: open.id, skills, ...published } })
+    const b = await payload.create({ collection: 'projects', data: { ...project('Relasi B'), workHistory: hidden.id, ...published } })
+
+    const publicA = await json(`projects/${a.id}`)
+    expect(publicA.workHistory.position).toBe('Publik')
+    expect(publicA.skills.map((s: any) => s.name ?? s)).toEqual(['Vue', hiddenSkill.id])
+    expect((await json(`work-history/${open.id}`)).skills[0].name).toBe('Vue')
+    const byJob = await json(`projects?where[workHistory][equals]=${open.id}`)
+    expect(byJob.docs.map((d: any) => d.id)).toEqual([a.id])
+
+    for (const path of [`projects/${a.id}`, `projects/${b.id}`, `work-history/${open.id}`]) {
+      for (const query of ['?depth=3', '?depth=3&draft=true']) {
+        expect(JSON.stringify(await json(path + query)), path + query).not.toContain('Rahasia')
+      }
+    }
+    const byName = await json('projects?where[skills.name][equals]=Vue')
+    expect(byName.docs.map((d: any) => d.id)).toEqual([a.id])
+    // Isi draft juga nggak boleh bisa ditebak lewat filter.
+    for (const query of ['projects?where[workHistory.position][equals]=KerjaRahasia', 'projects?where[skills.name][equals]=SkillRahasia']) {
+      expect((await json(query)).docs ?? [], query).toEqual([])
+    }
+
+    for (const { id } of [a, b]) await payload.delete({ collection: 'projects', id })
+    for (const { id } of [open, hidden]) await payload.delete({ collection: 'work-history', id })
+    for (const id of skills) await payload.delete({ collection: 'skills', id })
   })
 
   it('limit=0 ngembaliin semua, urutan sesuai susunan manual', async () => {
